@@ -460,13 +460,16 @@ Queue (JSONL | Redis | Postgres)
    ▼
 scheduler/worker.py
    │
-   ├─▶ adapters/twitter.py
-   ├─▶ adapters/bluesky.py
-   ├─▶ adapters/instagram.py
    ├─▶ adapters/telegram.py
+   ├─▶ adapters/twitter.py
+   ├─▶ adapters/instagram.py
+   ├─▶ adapters/bluesky.py
    ├─▶ adapters/linkedin.py
    ├─▶ adapters/threads.py
-   └─▶ adapters/youtube.py
+   ├─▶ adapters/youtube.py
+   ├─▶ adapters/tiktok.py
+   ├─▶ adapters/facebook.py
+   └─▶ adapters/discord.py
           │
           ▼  on publish / fail
       webhook_url
