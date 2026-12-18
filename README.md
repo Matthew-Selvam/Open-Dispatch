@@ -535,7 +535,7 @@ Then ask Claude things like:
 - *"Retry the failed LinkedIn post"*
 - *"Adapt this caption for Twitter, Instagram and LinkedIn"*
 
-**Available tools:** `health`, `dispatch`, `get_queue`, `get_row`, `retry_row`, `delete_row`, `adapt_caption`, `list_platforms`
+**Available tools:** `health`, `dispatch`, `get_queue`, `campaign_status`, `cancel_campaign`, `get_row`, `retry_row`, `delete_row`, `adapt_caption`, `list_platforms`
 
 **SSE transport** (for remote/browser use):
 ```bash
