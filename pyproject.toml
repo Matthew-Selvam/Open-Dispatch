@@ -4,14 +4,15 @@ version = "0.5.0"
 description = "One API to dispatch content anywhere — open-source cross-poster."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Matthew Selvam" }]
 keywords = ["social-media", "cross-posting", "twitter", "bluesky", "instagram", "telegram", "fastapi"]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 
 dependencies = [
@@ -43,7 +44,7 @@ open-dispatch = "cli:server"
 open-dispatch-worker = "cli:worker"
 
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
