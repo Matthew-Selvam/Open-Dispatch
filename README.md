@@ -100,7 +100,7 @@ curl -fsSL \
   | bash
 
 # Set up credentials
-$EDITOR $(brew --prefix)/var/open-dispatch/.env
+$EDITOR ~/.open-dispatch/.env
 
 # Start the server
 open-dispatch
