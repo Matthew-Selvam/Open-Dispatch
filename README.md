@@ -192,8 +192,8 @@ Multi-arch image (amd64 + arm64). Non-root `dispatch` user. No compiler tools in
 ### 🐍 pip (Python 3.11+)
 
 ```bash
-# Install from GitHub (PyPI publish pending)
-pip install git+https://github.com/Matthew-Selvam/Open-Dispatch.git
+# Install from PyPI
+pip install open-dispatch
 
 # Optional extras
 pip install "open-dispatch[redis]"     # Redis queue backend
