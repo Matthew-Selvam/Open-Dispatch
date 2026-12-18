@@ -29,10 +29,10 @@ curl -X POST http://localhost:8000/dispatch \
   -d '{
     "targets": ["twitter", "bluesky", "telegram", "threads"],
     "formats": {
-      "twitter_thread":   {"tweets": ["shipped v0.4", "thanks for reading"]},
-      "bluesky_post":     {"text": "shipped v0.4"},
-      "telegram_message": {"text": "shipped v0.4"},
-      "threads_post":     {"text": "shipped v0.4"}
+      "twitter_thread":   {"tweets": ["shipped v0.5", "thanks for reading"]},
+      "bluesky_post":     {"text": "shipped v0.5"},
+      "telegram_message": {"text": "shipped v0.5"},
+      "threads_post":     {"text": "shipped v0.5"}
     }
   }'
 ```
@@ -575,7 +575,7 @@ One source text → per-platform rewrites. Respects character limits and style c
 curl -X POST http://localhost:8000/ai/adapt \
   -H "Content-Type: application/json" \
   -d '{
-    "text": "Open-Dispatch v0.4: 5 install methods, macOS app, Homebrew tap.",
+    "text": "Open-Dispatch v0.5: 5 install methods, macOS app, Homebrew tap.",
     "platforms": ["twitter", "bluesky", "linkedin", "instagram", "threads"]
   }'
 ```
