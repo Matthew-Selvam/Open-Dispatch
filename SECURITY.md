@@ -6,10 +6,11 @@ The latest tagged release receives security patches. Older releases do not.
 
 | Version | Supported |
 | ------- | --------- |
-| 0.4.x   | ✅ Yes    |
-| 0.3.x   | ❌ Upgrade to 0.4.x |
-| 0.2.x   | ❌ Upgrade to 0.4.x |
-| < 0.2   | ❌ Upgrade to 0.4.x |
+| 0.5.x   | ✅ Yes    |
+| 0.4.x   | ❌ Upgrade to 0.5.x |
+| 0.3.x   | ❌ Upgrade to 0.5.x |
+| 0.2.x   | ❌ Upgrade to 0.5.x |
+| < 0.2   | ❌ Upgrade to 0.5.x |
 
 We're pre-1.0 — patch releases ship as new minor versions until we cut 1.0.
 

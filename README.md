@@ -29,10 +29,10 @@ curl -X POST http://localhost:8000/dispatch \
   -d '{
     "targets": ["twitter", "bluesky", "telegram", "threads"],
     "formats": {
-      "twitter_thread":   {"tweets": ["shipped v0.4", "thanks for reading"]},
-      "bluesky_post":     {"text": "shipped v0.4"},
-      "telegram_message": {"text": "shipped v0.4"},
-      "threads_post":     {"text": "shipped v0.4"}
+      "twitter_thread":   {"tweets": ["shipped v0.5", "thanks for reading"]},
+      "bluesky_post":     {"text": "shipped v0.5"},
+      "telegram_message": {"text": "shipped v0.5"},
+      "threads_post":     {"text": "shipped v0.5"}
     }
   }'
 ```
@@ -100,7 +100,7 @@ curl -fsSL \
   | bash
 
 # Set up credentials
-$EDITOR $(brew --prefix)/var/open-dispatch/.env
+$EDITOR ~/.open-dispatch/.env
 
 # Start the server
 open-dispatch
@@ -460,13 +460,16 @@ Queue (JSONL | Redis | Postgres)
    ▼
 scheduler/worker.py
    │
-   ├─▶ adapters/twitter.py
-   ├─▶ adapters/bluesky.py
-   ├─▶ adapters/instagram.py
    ├─▶ adapters/telegram.py
+   ├─▶ adapters/twitter.py
+   ├─▶ adapters/instagram.py
+   ├─▶ adapters/bluesky.py
    ├─▶ adapters/linkedin.py
    ├─▶ adapters/threads.py
-   └─▶ adapters/youtube.py
+   ├─▶ adapters/youtube.py
+   ├─▶ adapters/tiktok.py
+   ├─▶ adapters/facebook.py
+   └─▶ adapters/discord.py
           │
           ▼  on publish / fail
       webhook_url
@@ -532,7 +535,7 @@ Then ask Claude things like:
 - *"Retry the failed LinkedIn post"*
 - *"Adapt this caption for Twitter, Instagram and LinkedIn"*
 
-**Available tools:** `health`, `dispatch`, `get_queue`, `get_row`, `retry_row`, `delete_row`, `adapt_caption`, `list_platforms`
+**Available tools:** `health`, `dispatch`, `get_queue`, `campaign_status`, `cancel_campaign`, `get_row`, `retry_row`, `delete_row`, `adapt_caption`, `list_platforms`
 
 **SSE transport** (for remote/browser use):
 ```bash
@@ -572,7 +575,7 @@ One source text → per-platform rewrites. Respects character limits and style c
 curl -X POST http://localhost:8000/ai/adapt \
   -H "Content-Type: application/json" \
   -d '{
-    "text": "Open-Dispatch v0.4: 5 install methods, macOS app, Homebrew tap.",
+    "text": "Open-Dispatch v0.5: 5 install methods, macOS app, Homebrew tap.",
     "platforms": ["twitter", "bluesky", "linkedin", "instagram", "threads"]
   }'
 ```
