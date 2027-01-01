@@ -56,9 +56,36 @@ clearly as simulated rather than presenting it as a live publish.
 A simulated recording is acceptable when dedicated live test destinations are
 not available. Keep this fallback strictly queue-only:
 
-1. Start the API locally with `uvicorn api.app:app --host 127.0.0.1 --port 8000`.
-   Use a disposable local data directory, and do not configure real platform
-   credentials.
+1. Start the API directly from the checkout with an empty, disposable data
+   directory and both shared queue settings cleared. `DATABASE_URL` and
+   `REDIS_URL` take precedence over `OPEN_DISPATCH_DATA`; leaving either set
+   could enqueue demo posts into a shared queue that an existing worker is
+   already processing.
+
+   macOS/Linux (Bash or Zsh):
+
+   ```bash
+   env DATABASE_URL= REDIS_URL= \
+     OPEN_DISPATCH_DATA="$(mktemp -d "${TMPDIR:-/tmp}/open-dispatch-demo.XXXXXX")" \
+     python -m uvicorn api.app:app --host 127.0.0.1 --port 8765
+   ```
+
+   Windows (PowerShell; use a fresh shell):
+
+   ```powershell
+   $demoData = Join-Path ([System.IO.Path]::GetTempPath()) ("open-dispatch-demo-" + [guid]::NewGuid())
+   New-Item -ItemType Directory -Path $demoData | Out-Null
+   $env:OPEN_DISPATCH_DATA = $demoData
+   $env:DATABASE_URL = ""
+   $env:REDIS_URL = ""
+   python -m uvicorn api.app:app --host 127.0.0.1 --port 8765
+   ```
+
+   Open `http://127.0.0.1:8765` in a clean browser profile. If that port is
+   already occupied, stop here and choose another unused port; do not record
+   an existing server. The fresh directory isolates the JSONL queue and
+   profiles from other instances. Leave it free of `.env` files, do not load
+   an existing environment file, and do not configure platform credentials.
 2. Do **not** start the scheduler worker. The API will accept the dispatch and
    leave the rows in the real queue as `queued`; no adapter will be called and
    no platform post will be sent.

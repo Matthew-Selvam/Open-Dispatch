@@ -352,12 +352,13 @@ def test_reaper_quarantines_stale_publishing_claims(env_data, monkeypatch):
     from scheduler.worker import run_once
 
     q = JsonlQueue()
+    now = datetime.now(tz=timezone.utc)
     stale = q.enqueue({"id": "u-stale", "targets": ["x"], "formats": {}},
-                      "x:default", "2026-01-01T00:00:00+00:00")
+                      "x:default", (now - timedelta(hours=1)).isoformat())
     fresh = q.enqueue({"id": "u-fresh", "targets": ["x"], "formats": {}},
-                      "x:default", "2027-01-01T00:00:00+00:00")
+                      "x:default", (now + timedelta(days=1)).isoformat())
     assert q.mark_publishing(stale)
-    # fresh is scheduled 2027 — not due, so it can't be claimed (by design)
+    # A future row is not due, so it cannot be claimed.
     assert not q.mark_publishing(fresh)
     # Backdate the stale row beyond the lease — but _update() stamps
     # updated_at with now(), so rewrite the JSONL directly.
